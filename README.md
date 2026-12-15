@@ -1,4 +1,4 @@
-# Typo Mo — Kinetic Typography Studio
+# Typo — Kinetic Typography Studio
 
 A kinetic typography playground that runs entirely in the browser. Type something — the letters react to your cursor with spring physics.
 
