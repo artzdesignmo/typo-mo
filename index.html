@@ -42,6 +42,10 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 #mask.on{opacity:1;pointer-events:auto}
 .kbd{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.8}
 @media(max-width:600px){ #hint{display:none} }
+.proChip::after{content:"PRO";margin-left:6px;font-size:9px;font-weight:700;letter-spacing:.5px;border:1px solid currentColor;border-radius:4px;padding:1px 4px;vertical-align:2px;opacity:.75}
+body.mgl-pro .proChip::after{display:none}
+.proTag{font-size:9px;font-weight:700;letter-spacing:.5px;border:1px solid currentColor;border-radius:4px;padding:1px 4px;opacity:.75}
+body.mgl-pro .proTag{display:none}
 .mgl-home{display:inline-flex;align-items:center;align-self:center;color:inherit;flex:none;line-height:0;pointer-events:auto;margin-right:10px}.mgl-home svg{height:24px;width:auto;display:block;fill:currentColor;stroke:none}
 </style>
 </head>
@@ -60,20 +64,20 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 <div id="mask"></div>
 <div id="sheet">
   <h3 data-en="Text" data-zh="文字">Text</h3>
-  <textarea id="txtInput" rows="2" maxlength="60" placeholder="Type something…">TYPO MO</textarea>
+  <textarea id="txtInput" rows="2" maxlength="60" placeholder="Type something…">TYPO</textarea>
   <h3 data-en="Font" data-zh="字體">Font</h3>
   <div class="row" id="fontRow">
     <button class="chip on" data-font="'Dela Gothic One'">Dela Gothic</button>
     <button class="chip" data-font="'Noto Sans TC'">Noto 黑體</button>
-    <button class="chip" data-font="'Anton'">Anton</button>
-    <button class="chip" data-font="'Bebas Neue'">Bebas</button>
-    <button class="chip" data-font="'Pacifico'">Pacifico</button>
-    <button class="chip" data-font="'Zen Tokyo Zoo'">Tokyo Zoo</button>
+    <button class="chip proChip" data-font="'Anton'">Anton</button>
+    <button class="chip proChip" data-font="'Bebas Neue'">Bebas</button>
+    <button class="chip proChip" data-font="'Pacifico'">Pacifico</button>
+    <button class="chip proChip" data-font="'Zen Tokyo Zoo'">Tokyo Zoo</button>
   </div>
   <h3 data-en="Colours" data-zh="顏色">Colours</h3>
   <div class="lbl"><span data-en="Text colour" data-zh="文字顏色">Text colour</span></div>
   <div class="row" id="textColorRow" style="align-items:center">
-    <input type="color" id="textColor" value="#111111">
+    <input type="color" id="textColor" value="#111111"><span class="proTag">PRO</span>
     <div class="swatch on" data-c="#111111" style="background:#111111"></div>
     <div class="swatch" data-c="#ffffff" style="background:#ffffff"></div>
     <div class="swatch" data-c="#e11d48" style="background:#e11d48"></div>
@@ -84,7 +88,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
   </div>
   <div class="lbl"><span data-en="Background" data-zh="背景">Background</span><button class="chip" id="bgReset" style="padding:4px 10px;font-size:11px" data-en="theme default" data-zh="跟主題">theme default</button></div>
   <div class="row" id="bgColorRow" style="align-items:center">
-    <input type="color" id="bgColor" value="#f4f4f5">
+    <input type="color" id="bgColor" value="#f4f4f5"><span class="proTag">PRO</span>
     <div class="swatch" data-c="#f4f4f5" style="background:#f4f4f5"></div>
     <div class="swatch" data-c="#ffffff" style="background:#ffffff"></div>
     <div class="swatch" data-c="#0a0a0b" style="background:#0a0a0b"></div>
@@ -96,15 +100,15 @@ input[type=range]{width:100%;accent-color:var(--ink)}
   <div class="row" id="fxRow">
     <button class="chip on" data-fx="none" data-en="None" data-zh="無">None</button>
     <button class="chip" data-fx="glow" data-en="Glow" data-zh="發光">Glow</button>
-    <button class="chip" data-fx="shadow" data-en="Shadow" data-zh="陰影">Shadow</button>
-    <button class="chip" data-fx="outline" data-en="Outline" data-zh="描邊">Outline</button>
+    <button class="chip proChip" data-fx="shadow" data-en="Shadow" data-zh="陰影">Shadow</button>
+    <button class="chip proChip" data-fx="outline" data-en="Outline" data-zh="描邊">Outline</button>
   </div>
   <h3 data-en="Behaviour" data-zh="郁法">Behaviour</h3>
   <div class="row" id="modeRow">
     <button class="chip on" data-mode="pressure" data-en="Pressure" data-zh="壓感">Pressure</button>
     <button class="chip" data-mode="repel" data-en="Repel" data-zh="排斥">Repel</button>
-    <button class="chip" data-mode="gravity" data-en="Gravity" data-zh="重力">Gravity</button>
-    <button class="chip" data-mode="wave" data-en="Wave" data-zh="波浪">Wave</button>
+    <button class="chip proChip" data-mode="gravity" data-en="Gravity" data-zh="重力">Gravity</button>
+    <button class="chip proChip" data-mode="wave" data-en="Wave" data-zh="波浪">Wave</button>
   </div>
   <div class="lbl"><span data-en="Force" data-zh="力度">Force</span><span id="forceVal">1.0</span></div>
   <input type="range" id="force" min="0" max="2" step="0.1" value="1">
@@ -113,6 +117,8 @@ input[type=range]{width:100%;accent-color:var(--ink)}
   <h3 data-en="Export" data-zh="匯出">Export</h3>
   <div class="row">
     <button class="chip" id="pngBtn">PNG ↓</button>
+    <button class="chip proChip" id="hdBtn" data-en="HD PNG ↓" data-zh="高清 PNG ↓">HD PNG ↓</button>
+    <button class="chip proChip" id="transBtn" data-en="Transparent PNG ↓" data-zh="透明 PNG ↓">Transparent PNG ↓</button>
     <button class="chip" id="shuffleBtn" data-en="Shuffle pose" data-zh="隨機姿態">Shuffle pose</button>
   </div>
   <div class="kbd" data-en="Tip: move slowly near the type for the pressure effect. Double-tap the canvas to shuffle." data-zh="貼士：喺字附近慢慢郁，壓感最明顯。雙擊畫布隨機姿態。">Tip: move slowly near the type for the pressure effect. Double-tap the canvas to shuffle.</div>
@@ -120,13 +126,16 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 <script>
 (()=>{
 "use strict";
+const mglNeedPro=()=>!window.MGLPro||MGLPro.needPro();
+const mglIsPro=()=>!!(window.MGLPro&&MGLPro.isPro());
+
 const cv=document.getElementById('stage'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);layout();}
 addEventListener('resize',resize);
 
 /* ---------- state ---------- */
-const S={text:'TYPO MO',mode:'pressure',force:1,size:120,lang:'en',theme:'silver',font:"'Dela Gothic One'",textColor:'#111111',bgCustom:null,fx:'none',
+const S={text:'TYPO',mode:'pressure',force:1,size:120,lang:'en',theme:'silver',font:"'Dela Gothic One'",textColor:'#111111',bgCustom:null,fx:'none',
   mouse:{x:-9999,y:-9999,down:false},letters:[],t:0};
 const THEMES=['silver','white','black'];
 
@@ -190,20 +199,30 @@ function step(){
 }
 
 /* ---------- render ---------- */
-function draw(){
-  const bg=S.bgCustom||getComputedStyle(document.body).getPropertyValue('--bg').trim();
-  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-  ctx.textAlign='center';ctx.textBaseline='middle';
-  for(const L of S.letters){
-    ctx.save();ctx.translate(L.x,L.y);ctx.rotate(L.rot);ctx.scale(L.s,L.s);
-    ctx.font=`400 ${S.size}px ${S.font},sans-serif`;
-    if(S.fx==='glow'){ctx.shadowColor=S.textColor;ctx.shadowBlur=S.size*0.35;}
-    else if(S.fx==='shadow'){ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=0;ctx.shadowOffsetY=S.size*0.08;}
-    ctx.fillStyle=S.textColor;ctx.fillText(L.c,0,0);
-    if(S.fx==='outline'){ctx.shadowBlur=0;ctx.lineWidth=Math.max(1.5,S.size*0.03);ctx.strokeStyle=S.textColor;ctx.globalAlpha=0.9;ctx.strokeText(L.c,0,0);}
-    ctx.restore();
+function paint(c,transparent){
+  if(!transparent){
+    const bg=S.bgCustom||getComputedStyle(document.body).getPropertyValue('--bg').trim();
+    c.fillStyle=bg;c.fillRect(0,0,W,H);
   }
+  c.textAlign='center';c.textBaseline='middle';
+  for(const L of S.letters){
+    c.save();c.translate(L.x,L.y);c.rotate(L.rot);c.scale(L.s,L.s);
+    c.font=`400 ${S.size}px ${S.font},sans-serif`;
+    if(S.fx==='glow'){c.shadowColor=S.textColor;c.shadowBlur=S.size*0.35;}
+    else if(S.fx==='shadow'){c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=0;c.shadowOffsetY=S.size*0.08;}
+    c.fillStyle=S.textColor;c.fillText(L.c,0,0);
+    if(S.fx==='outline'){c.shadowBlur=0;c.lineWidth=Math.max(1.5,S.size*0.03);c.strokeStyle=S.textColor;c.globalAlpha=0.9;c.strokeText(L.c,0,0);}
+    c.restore();
+  }
+}
+function draw(){
+  paint(ctx,false);
   requestAnimationFrame(()=>{step();draw();});
+}
+function exportPNG(scale,transparent,name){
+  const c=document.createElement('canvas');c.width=Math.round(W*scale);c.height=Math.round(H*scale);
+  const c2=c.getContext('2d');c2.scale(scale,scale);paint(c2,transparent);
+  const a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click();
 }
 
 /* ---------- input ---------- */
@@ -220,12 +239,12 @@ const sheet=$('sheet'),mask=$('mask');
 $('fab').onclick=()=>{sheet.classList.add('open');mask.classList.add('on');};
 mask.onclick=()=>{sheet.classList.remove('open');mask.classList.remove('on');};
 $('txtInput').addEventListener('input',e=>{S.text=e.target.value.slice(0,60)||' ';layout();});
-$('modeRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+$('modeRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.classList.contains('proChip')&&!mglNeedPro())return;
   document.querySelectorAll('#modeRow .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');
   S.mode=b.dataset.mode;if(S.mode==='gravity')shuffle();});
 $('force').addEventListener('input',e=>{S.force=+e.target.value;$('forceVal').textContent=S.force.toFixed(1);});
 $('size').addEventListener('input',e=>{S.size=+e.target.value;$('sizeVal').textContent=S.size;layout();});
-$('fontRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+$('fontRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.classList.contains('proChip')&&!mglNeedPro())return;
   document.querySelectorAll('#fontRow .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');
   S.font=b.dataset.font;document.fonts.ready.then(layout);});
 function bindColorRow(rowId,inputId,key){
@@ -233,19 +252,22 @@ function bindColorRow(rowId,inputId,key){
   row.addEventListener('click',e=>{const s=e.target.closest('.swatch');if(!s)return;
     row.querySelectorAll('.swatch').forEach(x=>x.classList.remove('on'));s.classList.add('on');
     S[key]=s.dataset.c;inp.value=s.dataset.c;});
-  inp.addEventListener('input',e=>{S[key]=e.target.value;
+  inp.addEventListener('click',e=>{if(!mglNeedPro())e.preventDefault();});
+  inp.addEventListener('input',e=>{if(!mglIsPro())return;S[key]=e.target.value;
     row.querySelectorAll('.swatch').forEach(x=>x.classList.remove('on'));});
 }
 bindColorRow('textColorRow','textColor','textColor');
 bindColorRow('bgColorRow','bgColor','bgCustom');
 $('bgReset').onclick=()=>{S.bgCustom=null;$('bgColorRow').querySelectorAll('.swatch').forEach(x=>x.classList.remove('on'));};
-$('fxRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+$('fxRow').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.classList.contains('proChip')&&!mglNeedPro())return;
   document.querySelectorAll('#fxRow .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');
   S.fx=b.dataset.fx;});
 $('shuffleBtn').onclick=shuffle;
 $('pngBtn').onclick=()=>{
-  const a=document.createElement('a');a.download='typo-mo.png';a.href=cv.toDataURL('image/png');a.click();
+  const a=document.createElement('a');a.download='typo.png';a.href=cv.toDataURL('image/png');a.click();
 };
+$('hdBtn').onclick=()=>{if(mglNeedPro())exportPNG(3,false,'typo-hd.png');};
+$('transBtn').onclick=()=>{if(mglNeedPro())exportPNG(Math.max(DPR,2),true,'typo-transparent.png');};
 function setLang(l){S.lang=l;document.documentElement.lang=l==='zh'?'zh-Hant':'en';
   document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=l==='zh'?el.dataset.zh:el.dataset.en;});
   $('txtInput').placeholder=l==='zh'?'打啲嘢…':'Type something…';}
@@ -258,6 +280,131 @@ try{const t=localStorage.getItem('typomo-theme');if(t&&THEMES.includes(t))setThe
 document.fonts.ready.then(()=>{resize();layout();step();draw();});
 setLang('en');
 })();
+</script>
+<!-- ===== MGL Pro (standard module, paste before </body>) ===== -->
+<style>
+#mglProOverlay{position:fixed;inset:0;background:rgba(20,22,26,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px}
+#mglProOverlay.open{display:flex}
+#mglProCard{background:var(--panel,#fff);color:var(--ink,#1c1e22);border:1px solid var(--line,#d8dbe0);border-radius:16px;max-width:420px;width:100%;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.25);font-family:inherit;position:relative}
+#mglProCard h2{margin:0 0 6px;font-size:22px}
+#mglProCard .mgl-sub{margin:0 0 14px;opacity:.75;font-size:14px;line-height:1.5}
+#mglProCard ul{margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.65}
+#mglProCard .mgl-prices{display:flex;gap:8px;margin:0 0 14px}
+#mglProCard .mgl-price{flex:1;border:1px solid var(--line,#d8dbe0);border-radius:10px;padding:10px 6px;text-align:center;font-size:13px}
+#mglProCard .mgl-price b{display:block;font-size:16px}
+#mglProCard .mgl-buy{display:block;width:100%;padding:12px;border:0;border-radius:10px;background:var(--ink,#1c1e22);color:var(--panel,#fff);font-size:15px;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+#mglProCard .mgl-keyrow{display:flex;gap:8px;margin-top:14px}
+#mglProCard input{flex:1;padding:10px;border:1px solid var(--line,#d8dbe0);border-radius:10px;font-size:14px;background:transparent;color:inherit;min-width:0}
+#mglProCard .mgl-unlock{padding:10px 16px;border:1px solid var(--line,#d8dbe0);border-radius:10px;background:transparent;color:inherit;cursor:pointer;font-size:14px}
+#mglProCard .mgl-msg{min-height:18px;font-size:13px;margin-top:8px;opacity:.8}
+#mglProCard .mgl-close{position:absolute;top:10px;right:14px;border:0;background:none;font-size:20px;cursor:pointer;color:inherit;opacity:.6}
+</style>
+<div id="mglProOverlay" role="dialog" aria-modal="true">
+  <div id="mglProCard">
+    <button class="mgl-close" id="mglProClose" aria-label="Close">×</button>
+    <h2>MGL Pro</h2>
+    <p class="mgl-sub" id="mglProSub"></p>
+    <ul id="mglProFeatures"></ul>
+    <div class="mgl-prices">
+      <div class="mgl-price"><b>US$9.99</b><span data-mgl="perMonth"></span></div>
+      <div class="mgl-price"><b>US$88</b><span data-mgl="perYear"></span></div>
+      <div class="mgl-price"><b>US$166</b><span data-mgl="lifetime"></span></div>
+    </div>
+    <a class="mgl-buy" id="mglProBuy" href="https://openx-mo.vercel.app/pricing.html" target="_blank" rel="noopener"></a>
+    <div class="mgl-keyrow">
+      <input id="mglProKey" type="text" autocomplete="off" spellcheck="false">
+      <button class="mgl-unlock" id="mglProUnlock"></button>
+    </div>
+    <div class="mgl-msg" id="mglProMsg"></div>
+  </div>
+</div>
+<script>
+window.MGLPro = (function () {
+  var VALIDATE = 'https://openx-mo.vercel.app/api/pro/validate';
+  var KEY = 'mgl-pro-key', TS = 'mgl-pro-validated-at';
+  var pro = false, listeners = [], features = { en: [], zh: [] };
+  var T = {
+    en: { sub: 'One key unlocks Pro in every Mountain Grey Lab tool. Enter the same key in each tool to unlock it there.',
+      perMonth: '/ month', perYear: '/ year', lifetime: 'lifetime', buy: 'Get MGL Pro',
+      keyPh: 'Paste your Pro key', unlock: 'Unlock', checking: 'Checking…',
+      ok: 'Unlocked. Thank you!', bad: 'That key did not validate. Check it and try again.',
+      offline: 'Could not reach the validation server. Try again when online.' },
+    zh: { sub: '一條 key 解鎖所有 Mountain Grey Lab 工具嘅 Pro。喺每個工具輸入同一條 key 即可解鎖。',
+      perMonth: '/ 月', perYear: '/ 年', lifetime: '終身', buy: '購買 MGL Pro',
+      keyPh: '貼上你嘅 Pro key', unlock: '解鎖', checking: '驗證中…',
+      ok: '已解鎖，多謝支持！', bad: '呢條 key 驗證唔到，檢查後再試。',
+      offline: '連唔到驗證伺服器，上線後再試。' }
+  };
+  function lang() {
+    try { var l = localStorage.getItem('openx-lang'); if (l === 'zh' || l === 'en') return l; } catch (e) {}
+    return (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+  function storedKey() {
+    try { return localStorage.getItem(KEY) || localStorage.getItem('openx-pro') || ''; } catch (e) { return ''; }
+  }
+  function setPro(v) {
+    if (pro !== v) { pro = v; listeners.forEach(function (f) { try { f(pro); } catch (e) {} }); }
+  }
+  function validate(key) {
+    return fetch(VALIDATE, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: key }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { return !!(d && d.valid); });
+  }
+  function saveKey(k) {
+    try { localStorage.setItem(KEY, k); localStorage.setItem(TS, String(Date.now())); } catch (e) {}
+  }
+  function init() {
+    var k = storedKey(); if (!k) return;
+    var ts = 0; try { ts = +localStorage.getItem(TS) || 0; } catch (e) {}
+    if (Date.now() - ts < 24 * 3600 * 1000) { setPro(true); return; }
+    validate(k).then(function (ok) {
+      if (ok) { saveKey(k); setPro(true); }
+      else { try { localStorage.removeItem(KEY); localStorage.removeItem(TS); } catch (e) {} setPro(false); }
+    }).catch(function () { setPro(true); }); // offline grace for an existing key
+  }
+  function render() {
+    var t = T[lang()];
+    document.getElementById('mglProSub').textContent = t.sub;
+    document.querySelectorAll('[data-mgl]').forEach(function (el) { el.textContent = t[el.getAttribute('data-mgl')]; });
+    document.getElementById('mglProBuy').textContent = t.buy;
+    document.getElementById('mglProKey').placeholder = t.keyPh;
+    document.getElementById('mglProUnlock').textContent = t.unlock;
+    var ul = document.getElementById('mglProFeatures'); ul.innerHTML = '';
+    (features[lang()] || []).forEach(function (f) {
+      var li = document.createElement('li'); li.textContent = f; ul.appendChild(li);
+    });
+  }
+  function open() { render(); document.getElementById('mglProOverlay').classList.add('open'); }
+  function close() { document.getElementById('mglProOverlay').classList.remove('open'); }
+  document.getElementById('mglProClose').addEventListener('click', close);
+  document.getElementById('mglProOverlay').addEventListener('click', function (e) { if (e.target === this) close(); });
+  document.getElementById('mglProUnlock').addEventListener('click', function () {
+    var t = T[lang()], msg = document.getElementById('mglProMsg');
+    var k = document.getElementById('mglProKey').value.trim();
+    if (!k) return;
+    msg.textContent = t.checking;
+    validate(k).then(function (ok) {
+      if (ok) { saveKey(k); setPro(true); msg.textContent = t.ok; setTimeout(close, 700); }
+      else msg.textContent = t.bad;
+    }).catch(function () { msg.textContent = t.offline; });
+  });
+  return {
+    init: init,
+    isPro: function () { return pro; },
+    onChange: function (f) { listeners.push(f); },
+    setFeatures: function (en, zh) { features = { en: en || [], zh: zh || en || [] }; },
+    open: open,
+    needPro: function (fn) { if (pro) { if (fn) fn(); return true; } open(); return false; }
+  };
+})();
+</script>
+<script>
+MGLPro.setFeatures(
+  ['4 extra fonts: Anton, Bebas, Pacifico, Tokyo Zoo','Shadow & outline effects','Gravity & wave behaviours','Custom colour picker (text & background)','HD and transparent PNG export'],
+  ['額外 4 款字體：Anton、Bebas、Pacifico、Tokyo Zoo','陰影同描邊特效','重力同波浪郁法','自訂顏色選擇器（文字同背景）','高清同透明 PNG 匯出']);
+MGLPro.onChange(function(p){document.body.classList.toggle('mgl-pro',p);});
+MGLPro.init();
 </script>
 </body>
 </html>

@@ -23,6 +23,6 @@ npx serve .
 
 ## Part of Mountain Grey Lab
 
-Typo Mo is Project 09 of the [Mountain Grey Lab series](https://openx-mo.vercel.app/) — an open-source lab by [artzdesignmo](https://github.com/artzdesignmo). MIT licensed.
+Typo is Project 09 of the [Mountain Grey Lab series](https://openx-mo.vercel.app/) — an open-source lab by [artzdesignmo](https://github.com/artzdesignmo). MIT licensed.
 
 ☕ [Buy Me a Coffee](https://buymeacoffee.com/whynotartmoney)
